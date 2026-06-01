@@ -1,0 +1,134 @@
+<!-- <h1>{{weatherData?.LocationsName}}</h1>
+@for (data of weatherData.Location;track $index)
+{
+  <h1>{{data.LocationName}}</h1>
+@for(data2 of data.WeatherElement;track $index)
+{
+<h1>{{data2.ElementName}}</h1>
+@for(data3 of data2.Time;track $index)
+{
+<span>{{data3.DataTime}}</span><br>
+<span>{{data3.ElementValue[0].Value}}</span>
+}
+}
+} -->
+
+
+<body>
+  <div class="main-wrapper">
+  <div class="div">
+    <h1>{{weatherData?.LocationsName }}</h1>
+  </div>
+  <div class="div">
+    <h2>{{weatherData?.DatasetDescription}}</h2>
+  </div>
+  <h2>請選擇區域:{{locationData?.LocationName}}</h2>
+  <div class="button-group">
+
+    @for (data of weatherData?.Location;track $index)
+    {
+      <button (click)="selectLocation(data)" class="botton">{{data.LocationName}}</button>
+    }
+  </div>
+    <h2>請選擇資訊:{{temData?.ElementName}}</h2>
+
+  <div class="button-group">
+    @for(data2 of locationData?.WeatherElement;track $index)
+    {
+
+      <button (click)="temselectLocation(data2)" class="botton">{{data2.ElementName}}</button>
+
+    }
+  </div>
+      <div class="div"  >
+    <h2>⏰ 預報結果</h2>
+        <div class="weather-grid">
+    @for(data3 of temData?.Time;track $index)
+      {
+      <div class="weather-card">
+      <div (click)="showinfoData(data3.Datatime)" class="weather-time">
+
+       @if (data3.DataTime)
+      {
+         {{data3.DataTime}}
+        }
+      @if (data3.StartTime)
+      {
+         {{data3.StartTime}}
+        }
+      </div>
+
+
+
+   <div class="weather-value">
+
+    @for(data4 of data3.ElementValue;track $index)
+    {
+      @if (data4.Temperature) {
+      {{data4.Temperature}}
+      }
+      @if (data4.DewPoint) {
+      {{data4.DewPoint}}
+      }
+      @if (data4.RelativeHumidity) {
+      {{data4.RelativeHumidity}}
+      }
+      @if (data4.ApparentTemperature) {
+      {{data4.ApparentTemperature}}
+      }
+      @if (data4.ComfortIndex) {
+      {{data4.ComfortIndex}}<br>
+      {{data4.ComfortIndexDescription}}
+      }
+      @if (data4.BeaufortScale) {
+      風速 {{data4.BeaufortScale}}級 ({{data4.WindSpeed}}m/s)
+      }
+      @if (data4.WindDirection) {
+      {{data4.WindDirection}}
+      }
+      @if (data4.ProbabilityOfPrecipitation) {
+      {{data4.ProbabilityOfPrecipitation}}
+      }
+      @if (data4.Weather) {
+      {{data4.Weather}}{{data4.WeatherCode}}
+      }
+      @if (data4.WeatherDescription) {
+      {{data4.WeatherDescription}}
+      }
+
+      }
+    </div>
+        </div>
+
+   }
+</div>
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>

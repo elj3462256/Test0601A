@@ -1,0 +1,97 @@
+/* 全局基礎設定 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+  background-color: #f5f7fa;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 滿版主容器 */
+.main-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 原本的 .div 修改：轉變為質感的白色卡片，移除大面積黃褐色 */
+.div {
+  background-color: #ffffff;
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* 標題特別樣式 */
+h1 {
+  color: #1e3d59;
+  font-size: 28px;
+  margin: 0;
+}
+
+h2 {
+  color: #666666;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 16px 0;
+}
+
+/* 按鈕群組容器（讓按鈕能優雅自動換行） */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 修改原本的 .botton 拼字與樣式：更現代的氣泡晶片感 */
+.botton {
+  border: 1px solid #e1e8ed;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #333333;
+  padding: 8px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.botton:hover {
+  border-color: #1e3d59;
+  color: #1e3d59;
+  background-color: rgba(30, 61, 89, 0.03);
+}
+
+/* 天氣預報結果區塊排版 */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.weather-card {
+  background: linear-gradient(145deg, #ffffff, #fcfdfe);
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+}
+
+.weather-time {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.weather-value {
+  font-size: 20px;
+  color: #1e3d59;
+  font-weight: 700;
+}
